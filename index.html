@@ -81,7 +81,7 @@ function summaryHTML(ps,mk){
  const L=ps.map(p=>({p,o:oranlar(p,mk),a:avgOran(p,mk),n:rowsOf(p,mk).length})).sort((x,y)=>(y.a??-1)-(x.a??-1));
  const mx=Math.max(1,...L.map(x=>x.o.length));
  const rows=L.map(x=>{let c="";for(let i=0;i<mx;i++)c+=i<x.o.length?`<td class="v">${f2o(x.o[i])}</td>`:"<td></td>";
-  return `<tr><td class="pl">${x.p.replace(/\s+/g,"")}</td><td class="av">${f2o(x.a)}</td>${c}<td class="ct">${x.n}</td></tr>`}).join("");
+  return `<tr><td class="pl">${x.p.replace(/\s+/g,"")}</td><td class="av">${f2o(x.a)}</td>${c}<td class="ct">${x.o.length}</td></tr>`}).join("");
  return `<div class="sm"><h2>${mlabel(mk)} – Mazot Yüzdelik Oranlar</h2><table><thead><tr><th></th><th>Ortalama</th><th colspan="${mx}"></th><th>Alış Adedi</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 function render(){
  const ms=months();
